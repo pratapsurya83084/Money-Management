@@ -61,7 +61,7 @@ public class JwtUtils {
     public boolean ValidateToken(String jwt, String email) {
 //        System.out.print("username isnull : "+userDetails.getUsername());
         final String username = extractUsername(jwt);
-           System.out.print("username extracted :"+username); //email
+//           System.out.print("username extracted :"+username); //email
 //        System.out.print("username obj :"+ userDetails.getUsername());  // it should be email instead of username
         return username.equals(email)
                 && !isTokenExpired(jwt);
