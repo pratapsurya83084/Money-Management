@@ -49,4 +49,5 @@ public class IncomeEntity {
             this.date = LocalDate.now();
         }
     }
+
 }

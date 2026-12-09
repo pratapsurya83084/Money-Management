@@ -24,7 +24,7 @@ public class ExpenseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Long id;
-    private  String name;
+    private String name;
     private String  icon;
     private LocalDate date;
     private BigDecimal amount;
@@ -45,7 +45,7 @@ public class ExpenseEntity {
     private ProfileEntity profile;
 
 
-    @PrePersist
+    @PrePersist   // it is one of them  JPA LifeCycle Annotation ,. total - 6 Jpa Lifecylce Annotations
     public void prePersist(){
         if (this.date == null){
             this.date = LocalDate.now();
