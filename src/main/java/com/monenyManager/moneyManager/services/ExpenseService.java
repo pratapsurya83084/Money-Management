@@ -6,6 +6,7 @@ import com.monenyManager.moneyManager.entity.ExpenseEntity;
 import com.monenyManager.moneyManager.entity.ProfileEntity;
 import com.monenyManager.moneyManager.repository.CategoryRepository;
 import com.monenyManager.moneyManager.repository.ExpenseRepository;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cglib.core.Local;
@@ -88,8 +89,10 @@ public class ExpenseService {
     }
 
 
+
+    @Transactional
     public List<ExpenseDto> findExpenseByProfielIdandDate(Long profileId,LocalDate date){
-    List<ExpenseEntity>  expenseList =  expenseRepository.findByIdAndDate(profileId , date);
+    List<ExpenseEntity>  expenseList =  expenseRepository.findByProfileIdAndDate(profileId , date);
     return expenseList.stream().map(this::toDto).toList();
     }
 

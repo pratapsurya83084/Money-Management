@@ -12,7 +12,6 @@ public class MoneyManagerApplication {
 		SpringApplication.run(MoneyManagerApplication.class, args);
         System.out.println("App is Running.....");
 	}
-
 }
 
 

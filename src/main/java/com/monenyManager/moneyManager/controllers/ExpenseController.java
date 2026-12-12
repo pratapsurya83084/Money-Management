@@ -10,6 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -49,6 +50,12 @@ public class ExpenseController {
     public ResponseEntity<BigDecimal> TotalExpense(){
         BigDecimal totalExpense = expenseService.findTtoalExpenseByprofileID();
         return ResponseEntity.ok(totalExpense);
+    }
+
+     @PostMapping("/getexpense-daily")  // this Service is used inside NotificationService
+   public ResponseEntity<List<ExpenseDto>> getUserExpenseOnDate(@RequestBody Long profileId ,@RequestBody LocalDate Date){
+      List<ExpenseDto> list =  expenseService.findExpenseByProfielIdandDate(profileId,Date);
+     return ResponseEntity.status(HttpStatus.resolve(200)).body(list);
     }
 
 }

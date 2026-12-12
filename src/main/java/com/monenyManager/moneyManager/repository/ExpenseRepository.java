@@ -33,9 +33,5 @@ public interface ExpenseRepository extends JpaRepository<ExpenseEntity, Long> {
    List<ExpenseEntity> findByprofileIdAndDateBetween(Long profileId, LocalDate startDate , LocalDate endDate);
 
    // select * from expsense where profileId = ?1 AND date = ?2;
-   List<ExpenseEntity> findByIdAndDate(Long profileId , LocalDate date);
-
-
-
-
+   List<ExpenseEntity> findByProfileIdAndDate(Long profileId , LocalDate date);
 }
