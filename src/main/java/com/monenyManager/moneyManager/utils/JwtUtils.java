@@ -13,8 +13,8 @@ import java.util.Date;
 @Component
 public class JwtUtils {
 
-    @Value("${jwt.secret}")
-    private String SECRET_KEY;
+//    @Value("${jwt.secret}")
+    private String SECRET_KEY="mysecretkeymysecretkeymysecretkey123456";
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(

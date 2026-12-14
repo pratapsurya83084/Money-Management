@@ -39,7 +39,8 @@ public class    NotificationService {
             String body = "Hi " +profile.getFullName() + "\n"
                        +"This is your daily reminder from Money Manager!" +"\n"
                        +"Don't forget to update your daily income and expenses in the Money Manager application."+"\n"
-                       +"Take a moment to record today's transactions and stay on top of your finances!"+"\n\n"
+                       +"Take a moment to record today's transactions and stay on top of your finances!"+"\n"
+                       + "<br><br>"
                        + "<a href='" + frontendUrl + "' "
                        + "style='display:inline-block; padding:12px 24px; "
                        + "background-color:#2563eb; color:white; "
@@ -48,7 +49,7 @@ public class    NotificationService {
                        + "Open Money Manager"
                        + "</a>"
                        + "<br><br>"
-                       +"Thank you for using Money Manager."+"\n\n"
+                       +"Thank you for using Money Manager."+"\n"
                        +"Thanks & Regards,"+"\n"
                        +"Money Manager Team";
 
