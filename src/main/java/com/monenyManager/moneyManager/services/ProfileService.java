@@ -7,7 +7,9 @@ import com.monenyManager.moneyManager.repository.ProfileRepository;
 import com.monenyManager.moneyManager.utils.JwtUtils;
 import lombok.RequiredArgsConstructor;
 
+
 import org.apache.catalina.core.ApplicationContext;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -30,6 +32,10 @@ public class ProfileService {
      private  final AuthenticationManager authenticationManager; // important concepts
      private final JwtUtils jwtUtils;
 
+
+
+     @Value("${app.activation.url}")
+    private String activationUrl;
     public ProfileDto registerProfile(ProfileDto profileDto) {
         ProfileEntity newProfile = toEntity(profileDto);
         newProfile.setActivationToken(UUID.randomUUID().toString());
@@ -38,7 +44,7 @@ public class ProfileService {
         newProfile.setPassword(hashPassword);
         ProfileEntity savedProfile = profileRepository.save(newProfile);
 
-        String activationTokenLink = "http://localhost:8080/api/v1.0/user/activate?token="+newProfile.getActivationToken();
+        String activationTokenLink = activationUrl+"/api/v1.0/user/activate?token="+newProfile.getActivationToken();
         String to = newProfile.getEmail();
         String subject = "Activate your Money Manager account";
         String body = "Click the following link to  Activate your account : "+ activationTokenLink;
